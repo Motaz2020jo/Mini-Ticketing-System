@@ -1,0 +1,19 @@
+.navbar-brand {
+  color: #ffffff !important;
+}
+
+.navbar-brand:hover {
+  color: #ffdd57 !important;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #ffffff;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+  color: #ffdd57;
+}
+
+.dropdown-menu .dropdown-item:hover {
+  background-color: #e2e6ea;
+}

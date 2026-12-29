@@ -1,0 +1,19 @@
+<div class="toast-stack-container">
+  <div *ngFor="let notif of notifications" 
+       class="custom-toast" 
+       [ngClass]="notif.type">
+    <div class="toast-content">
+      <div class="icon-section">
+        <span *ngIf="notif.type === 'success'">✔️</span>
+        <span *ngIf="notif.type === 'error'">⚠️</span>
+      </div>
+      <div class="message-section">
+        {{ notif.message }}
+      </div>
+      <button type="button" class="close-btn" (click)="remove(notif)">
+        &times;
+      </button>
+    </div>
+    <div class="progress-bar"></div>
+  </div>
+</div>

@@ -1,0 +1,88 @@
+/* الحاوية الرئيسية */
+.toast-stack-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none; /* عشان ما يغطي على الأزرار اللي تحته إلا وقت الضغط */
+}
+
+/* التصميم الجديد للتواست */
+.custom-toast {
+  pointer-events: auto; /* رجوع التفاعل داخل التواست نفسه */
+  width: 95%; /* عشان يترك مسافة بسيطة من الجوانب */
+  max-width: 800px; /* اختياري: عشان ما يصير طويل بزيادة في الشاشات العملاقة */
+  margin: 0 auto;
+  padding: 16px 20px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  animation: slideIn 0.3s ease-out;
+}
+
+/* محتوى التواست */
+.toast-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.message-section {
+  flex-grow: 1;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+/* زر الإغلاق */
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: inherit;
+  opacity: 0.6;
+  transition: 0.2s;
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+/* الألوان */
+.success {
+  background: rgba(232, 255, 243, 0.95);
+  border-left: 6px solid #28a745;
+  color: #155724;
+}
+
+.error {
+  background: rgba(255, 235, 235, 0.95);
+  border-left: 6px solid #dc3545;
+  color: #721c24;
+}
+
+/* أنيميشن الدخول */
+@keyframes slideIn {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* بار بسيط تحت */
+.progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  background: rgba(0,0,0,0.05);
+}

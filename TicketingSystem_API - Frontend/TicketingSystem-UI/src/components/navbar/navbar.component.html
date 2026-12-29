@@ -1,0 +1,63 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary text-white">
+  <div class="container-fluid">
+
+    <a class="navbar-brand" routerLink="/">Ticket System</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Left -->
+      <ul class="navbar-nav me-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/">Home</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button"
+             data-bs-toggle="dropdown">
+            Tickets
+          </a>
+
+          <ul class="dropdown-menu">
+            <li>
+              <a class="dropdown-item" routerLink="/tickets">
+                List Tickets
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="/tickets/create">
+                Create Ticket
+              </a>
+            </li>
+          </ul>
+        </li>
+
+      </ul>
+
+      <!-- Right -->
+<ul class="navbar-nav ms-auto">
+
+  <!-- إذا المستخدم مش مسجل دخول -->
+  <li class="nav-item" *ngIf="!isLoggedIn">
+    <a class="nav-link" routerLink="/login">Login</a>
+  </li>
+
+  <!-- إذا المستخدم مسجل دخول -->
+  <li class="nav-item" *ngIf="isLoggedIn">
+    <button class="btn btn-link nav-link"
+            style="padding:0; border:none;"
+            (click)="logout()">
+      Logout
+    </button>
+  </li>
+
+</ul>
+
+    </div>
+  </div>
+</nav>

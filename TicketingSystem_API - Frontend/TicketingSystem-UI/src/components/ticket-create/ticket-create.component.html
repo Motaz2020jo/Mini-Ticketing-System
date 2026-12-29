@@ -1,0 +1,42 @@
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h3 class="mb-0">Create New Support Ticket</h3>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="ticketForm" (ngSubmit)="onSubmit()">
+        
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          <input type="text" formControlName="title" class="form-control" 
+                 [class.is-invalid]="ticketForm.get('title')?.invalid && ticketForm.get('title')?.touched">
+          <div class="invalid-feedback">Title is required (max 100 chars).</div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Description</label>
+          <textarea formControlName="description" class="form-control" rows="4"
+                    [class.is-invalid]="ticketForm.get('description')?.invalid && ticketForm.get('description')?.touched"></textarea>
+          <div class="invalid-feedback">Description is required.</div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Attachment (Optional)</label>
+            <input type="file" class="form-control" (change)="onFileSelected($event)">
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <button type="submit" [disabled]="ticketForm.invalid" class="btn btn-success me-2">
+            Create Ticket
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="ticketForm.reset()">
+            Reset
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

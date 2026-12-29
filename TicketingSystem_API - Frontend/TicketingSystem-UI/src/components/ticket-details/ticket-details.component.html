@@ -1,0 +1,26 @@
+<h3 class="mb-4 text-primary">Ticket Details</h3>
+<div class="card shadow-sm p-3 mb-3 mt-5" *ngIf="ticket">
+
+  <h5 class="card-title">{{ ticket.title }}</h5>
+  <p class="card-text"><strong>Description:</strong> {{ ticket.description }}</p>
+  <p><strong>Priority:</strong> {{ TicketPriority[ticket.ticketPriority] }}</p>
+  <p><strong>Status:</strong> {{ TicketStatus[ticket.ticketStatus] }}</p>
+  <p><strong>Created By:</strong> {{ ticket.createdBy }}</p>
+  <p><strong>Created Date:</strong> {{ ticket.createdDate | date:'d/M/yyyy h:mm a' }}</p>
+
+<div class="mb-3">
+  <strong>Attachment: </strong>
+  <a *ngIf="ticket.attachmentPath"
+   [href]="fileBaseUrl + ticket.attachmentPath"
+   target="_blank"
+   class="btn btn-sm btn-outline-primary">
+  Download
+  </a>
+  <span *ngIf="!ticket.attachmentPath" class="text-muted">No file attached</span>
+</div>
+
+</div>
+
+<div *ngIf="!ticket" class="text-center text-muted">
+  Loading ticket details...
+</div>

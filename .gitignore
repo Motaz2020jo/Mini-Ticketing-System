@@ -1,0 +1,36 @@
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET Build Files
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio Code
+.vscode/
+
+# Angular / Node.js
+node_modules/
+.angular/
+dist/
+coverage/
+
+# Logs
+*.log
+
+# Environment Files
+.env
+.env.*
+!.env.example
+
+# Sensitive Configuration
+appsettings.Development.json
+
+
+# Uploaded test files
+TicketingSystem_API/TicketingSystem/TicketingSystem/wwwroot/Files/*
+!TicketingSystem_API/TicketingSystem/TicketingSystem/wwwroot/Files/.gitkeep

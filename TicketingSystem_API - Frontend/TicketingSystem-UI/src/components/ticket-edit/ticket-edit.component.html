@@ -1,0 +1,77 @@
+<h2 class="mb-4">Update Ticket</h2>
+
+<form
+  *ngIf="ticket"
+  class="card p-4 shadow-sm"
+  (ngSubmit)="onSubmit()"
+  #ticketForm="ngForm"
+>
+
+  <!-- hidden TicketId -->
+  <input type="hidden" [(ngModel)]="ticket.ticketId" name="ticketId" />
+
+  <!-- Title -->
+  <div class="mb-3">
+    <label class="form-label">Ticket Title</label>
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Enter ticket title"
+      [(ngModel)]="ticket.title"
+      name="title"
+      required
+    />
+    <div class="text-danger" *ngIf="ticketForm.submitted && !ticket.title">
+      Title is required
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="mb-3">
+    <label class="form-label">Description</label>
+    <textarea
+      class="form-control"
+      rows="4"
+      placeholder="Enter ticket description"
+      [(ngModel)]="ticket.description"
+      name="description"
+      required
+    ></textarea>
+    <div class="text-danger" *ngIf="ticketForm.submitted && !ticket.description">
+      Description is required
+    </div>
+  </div>
+
+  <div class="mb-3">
+  <label class="form-label">Ticket Priority</label>
+  <select
+    class="form-select"
+    [(ngModel)]="ticket.ticketPriority"
+    name="ticketPriority"
+    required
+  >
+    <option *ngFor="let o of priorityOptions" [ngValue]="o.value">
+      {{ o.label }}
+    </option>
+  </select>
+</div>
+
+<div class="mb-3">
+  <label class="form-label">Ticket Status</label>
+  <select
+    class="form-select"
+    [(ngModel)]="ticket.ticketStatus"
+    name="ticketStatus"
+    required
+  >
+    <option *ngFor="let o of statusOptions" [ngValue]="o.value">
+      {{ o.label }}
+    </option>
+  </select>
+</div>
+
+  <button type="submit" class="btn btn-primary px-4">
+    Update
+  </button>
+
+</form>

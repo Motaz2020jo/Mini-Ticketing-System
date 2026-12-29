@@ -1,0 +1,15 @@
+<h3 class="mb-4 text-danger">Delete Ticket</h3>
+
+<div *ngIf="ticket" class="card shadow-sm p-3 mb-3 mt-5">
+  <h5 class="card-title">{{ ticket.title }}</h5>
+  <p class="card-text"><strong>Description:</strong> {{ ticket.description }}</p>
+  <p><strong>Priority:</strong> {{ getPriorityString() }}</p>
+  <p><strong>Status:</strong> {{ getStatusString() }}</p>
+  <p><strong>Created By:</strong> {{ ticket.createdBy }}</p>
+  <p><strong>Created Date:</strong> {{ ticket.createdDate | date:'d/M/yyyy h:mm a' }}</p>
+
+  <div class="mt-3">
+    <button class="btn btn-danger me-2" (click)="confirmDelete()">Confirm Delete</button>
+    <button class="btn btn-secondary" (click)="cancel()">Cancel</button>
+  </div>
+</div>

@@ -1,0 +1,44 @@
+<div class="container mt-5" style="max-width:400px;">
+  <h3 class="mb-4 text-center">Login</h3>
+
+  <!-- رسالة الخطأ -->
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+    <!-- Username -->
+    <div class="mb-3">
+      <label class="form-label">Username</label>
+      <input
+        type="text"
+        class="form-control"
+        name="username"
+        [(ngModel)]="loging.username"
+        #usernameCtrl="ngModel"
+        required
+      />
+      <div class="text-danger" *ngIf="usernameCtrl.invalid && loginForm.submitted">
+        Username is required
+      </div>
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label class="form-label">Password</label>
+      <input
+        type="password"
+        class="form-control"
+        name="password"
+        [(ngModel)]="loging.password"
+        #passwordCtrl="ngModel"
+        required
+      />
+      <div class="text-danger" *ngIf="passwordCtrl.invalid && loginForm.submitted">
+        Password is required
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>
